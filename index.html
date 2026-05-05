@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palette Card</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <h1>PALETTE CARD</h1>
+
+  <!-- Upload -->
+  <div id="upload-area">
+    <input type="file" id="file-input" accept="image/*" hidden />
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </svg>
+    <p>点击或拖拽上传图片</p>
+    <p style="font-size:0.75rem;color:#555">JPG / PNG / WEBP</p>
+  </div>
+
+  <!-- Card: top=color zone, bottom=image -->
+  <div id="card">
+    <!-- Color zone -->
+    <div id="color-zone">
+      <!-- Film grain noise layer -->
+      <svg id="noise-layer" xmlns="http://www.w3.org/2000/svg">
+        <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+          <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+          <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain)" opacity="1"/>
+      </svg>
+
+      <!-- Swatches at bottom -->
+      <div id="color-swatches"></div>
+
+      <!-- Draggable text block -->
+      <div id="text-block">
+        <div class="text-content">在这里写点什么</div>
+        <button class="delete-btn" title="删除">×</button>
+      </div>
+    </div>
+
+    <!-- Image zone -->
+    <div id="image-zone">
+      <img id="card-image" src="" alt="uploaded" />
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div id="controls">
+    <div class="ctrl-row">
+      <span class="ctrl-label">噪点强度</span>
+      <input type="range" id="noise-slider" min="0" max="100" value="60" />
+      <span class="ctrl-value" id="noise-value">60</span>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">文字内容</span>
+      <textarea id="text-input" placeholder="输入文字…">在这里写点什么</textarea>
+      <input type="color" id="text-color" value="#ffffff" title="文字颜色" />
+      <button id="add-text-btn">显示文字</button>
+    </div>
+
+    <div class="ctrl-row">
+      <button id="export-btn">导出 PNG</button>
+    </div>
+  </div>
+
+  <script src="color.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
